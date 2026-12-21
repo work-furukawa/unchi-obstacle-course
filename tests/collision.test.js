@@ -38,3 +38,15 @@ test('y=150 まで跳んだ人と同じうんちは当たらない', () => {
   const p = { ...createPlayer(), y: 150 };
   assert.equal(intersects(playerRect(p), obstacleRect(groundPoopAtPlayer())), false);
 });
+
+const highPoop = () => ({ x: CONFIG.playerX, y: CONFIG.obstacles.flying.highY, w: CONFIG.obstacles.flying.w, h: CONFIG.obstacles.flying.h });
+
+test('高いうんちは、立っている人の頭の上を通る（当たらない）', () => {
+  assert.equal(intersects(playerRect(createPlayer()), obstacleRect(highPoop())), false);
+});
+
+test('高いうんちは、ジャンプ中の人には当たる', () => {
+  for (const y of [30, 60, 100]) { // 跳び始め（y<約20）はまだ頭の上を通る
+    assert.equal(intersects(playerRect({ ...createPlayer(), y }), obstacleRect(highPoop())), true, `y=${y}`);
+  }
+});

@@ -48,13 +48,27 @@ function tree(ctx, x, trunkH, crowns, trunkColor) {
   for (const [dx, dy, r, color] of crowns) circle(ctx, x + dx, GY - trunkH + dy, r, color);
 }
 
+// 桜と紅葉の並び（dx: タイル内の位置、trunkH: 幹の高さ、crowns: [dx, dy, r, 色]）。
+// 葉の下端は高く飛んでくるうんちより上にする（色が近く、重なると見分けにくいので）
+const SAKURA_CROWNS = [[-26, 6, 38, '#ffd1dc'], [24, -4, 42, '#ffd1dc'], [0, -28, 34, '#ffd1dc'], [40, 22, 26, '#ffd1dc']];
+export const BACKDROP_TREES = {
+  spring: [
+    { dx: 120, trunkH: 184, crowns: SAKURA_CROWNS },
+    { dx: 480, trunkH: 184, crowns: SAKURA_CROWNS },
+  ],
+  autumn: [
+    { dx: 120, trunkH: 196, crowns: [[0, -10, 60, '#f6a97e'], [-34, 20, 40, '#f39073']] },
+    { dx: 330, trunkH: 166, crowns: [[0, -16, 46, '#f7c76a']] },
+    { dx: 540, trunkH: 182, crowns: [[0, -10, 52, '#f39073'], [30, 14, 32, '#f6a97e']] },
+  ],
+};
+
 function springBackdrop(ctx, scrollPx) {
   repeat(scrollPx, 0.5, 720, (base) => {
-    for (const x of [base + 120, base + 480]) {
-      tree(ctx, x, 120, [
-        [-26, 6, 38, '#ffd1dc'], [24, -4, 42, '#ffd1dc'], [0, -28, 34, '#ffd1dc'], [40, 22, 26, '#ffd1dc'],
-      ], '#b9917e');
-      for (const [dx, dy] of [[-14, -4], [20, 10], [6, -34], [-30, 16], [34, -14]]) circle(ctx, x + dx, GY - 120 + dy, 6, '#ffb7c9');
+    for (const { dx, trunkH, crowns } of BACKDROP_TREES.spring) {
+      const x = base + dx;
+      tree(ctx, x, trunkH, crowns, '#b9917e');
+      for (const [bx, by] of [[-14, -4], [20, 10], [6, -34], [-30, 16], [34, -14]]) circle(ctx, x + bx, GY - trunkH + by, 6, '#ffb7c9');
     }
   });
 }
@@ -73,11 +87,11 @@ function summerBackdrop(ctx, scrollPx) {
 }
 
 // ひまわりの並び（dx: タイル内の位置、h: 花の中心の高さ、r: 花の半径）。
-// 花は飛んでくるうんちより上に咲かせる（茶色い中心がうんちと重なって見分けにくくならないように）
+// 花は高く飛んでくるうんちより上に咲かせる（茶色い中心がうんちと重なって見分けにくくならないように）
 export const SUNFLOWERS = Object.freeze([
-  { dx: 80, h: 150, r: 30 },
-  { dx: 140, h: 124, r: 24 },
-  { dx: 360, h: 138, r: 27 },
+  { dx: 80, h: 190, r: 30 },
+  { dx: 140, h: 164, r: 24 },
+  { dx: 360, h: 178, r: 27 },
 ]);
 
 function summerFront(ctx, scrollPx) {
@@ -95,9 +109,7 @@ function summerFront(ctx, scrollPx) {
 
 function autumnBackdrop(ctx, scrollPx) {
   repeat(scrollPx, 0.5, 680, (base) => {
-    tree(ctx, base + 120, 120, [[0, -10, 60, '#f6a97e'], [-34, 20, 40, '#f39073']], '#a98068');
-    tree(ctx, base + 330, 90, [[0, -16, 46, '#f7c76a']], '#a98068');
-    tree(ctx, base + 540, 110, [[0, -10, 52, '#f39073'], [30, 14, 32, '#f6a97e']], '#a98068');
+    for (const { dx, trunkH, crowns } of BACKDROP_TREES.autumn) tree(ctx, base + dx, trunkH, crowns, '#a98068');
   });
 }
 

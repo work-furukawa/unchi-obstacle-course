@@ -5,7 +5,21 @@ import { airtimes } from './player.js';
 const TYPES = ['ground', 'flying', 'wall'];
 
 export function createSpawner(rng) {
-  return { rng, t: 0, nextSpawnAt: CONFIG.spawn.firstDelaySec, lastArrival: -Infinity, lastType: null, pendingType: null };
+  return { rng, t: 0, nextSpawnAt: CONFIG.spawn.firstDelaySec, last: null, lastArrival: -Infinity, pending: null };
+}
+
+// 飛んでくるうんちの高さ（高い=くぐる）と速さ（遅い）を選ぶ
+export function pickFlyingVariant(T, rng) {
+  const { highFromT, highChance, slowChance } = CONFIG.flyingVariants;
+  const high = T >= highFromT && rng() < highChance;
+  const slow = rng() < slowChance;
+  return { high, slow };
+}
+
+// 高いうんちの当たり判定が、人の当たり判定と横に重なっている時間（秒）
+export function headPassSec(relSpeed) {
+  const s = CONFIG.hitboxShrink;
+  return ((CONFIG.player.w + CONFIG.obstacles.flying.w) * s) / relSpeed;
 }
 
 // 実効時間 T に応じた重みでうんちの種類を選ぶ
@@ -25,19 +39,25 @@ export function pickType(T, rng) {
 // うんちの中心が人に届く時刻を基準にした、跳び始め〜着地のタイミング（秒）
 // lead: 中心が届く何秒前に跳び始めるか（頂点が中心に来るように跳ぶ）
 // after: 中心が届いてから着地するまでの秒数
-function timing(type) {
+// 高いうんちは跳ばずにくぐるので、頭上を通る間（中心が届く前後に半分ずつ）地上にいればよい
+function timing(o) {
   const { gravity: g, jumpVelocity: v1, doubleJumpVelocity: v2 } = CONFIG.physics;
   const a = airtimes();
-  if (type === 'wall') {
+  if (o.high) {
+    const half = headPassSec(o.relSpeed) / 2;
+    return { lead: half, after: half };
+  }
+  if (o.type === 'wall') {
     const lead = v1 / g + v2 / g;
     return { lead, after: a.double - lead };
   }
   return { lead: v1 / g, after: a.single - v1 / g };
 }
 
-// 前のうんち（prevType）の後に次のうんち（nextType）を置くとき、到達時刻の差として必要な最小秒数
-export function requiredGapSec(prevType, nextType) {
-  return timing(prevType).after + timing(nextType).lead + CONFIG.fairness.reactionSec;
+// 前のうんち prev の後に次のうんち next を置くとき、到達時刻の差として必要な最小秒数。
+// 引数は { type, high?, relSpeed? }（high のときは relSpeed が必要）
+export function requiredGapSec(prev, next) {
+  return timing(prev).after + timing(next).lead + CONFIG.fairness.reactionSec;
 }
 
 // 時間を進め、新しく出たうんちを返す（出なければ null）
@@ -45,24 +65,29 @@ export function stepSpawner(s, T, speed, dt) {
   s.t += dt;
   if (s.t < s.nextSpawnAt) return null;
 
-  // 種類は出現のチャンスごとに1回だけ決め、置けるまで保持する
-  // （毎ステップ選び直すと、間隔の短い地面うんちばかりが先に通ってしまう）
-  s.pendingType ??= pickType(T, s.rng);
-  const type = s.pendingType;
+  // 種類（飛ぶうんちは高さと速さも）は出現のチャンスごとに1回だけ決め、置けるまで保持する
+  // （毎ステップ選び直すと、間隔の短い組み合わせばかりが先に通ってしまう）
+  if (!s.pending) {
+    const type = pickType(T, s.rng);
+    s.pending = { type, ...(type === 'flying' ? pickFlyingVariant(T, s.rng) : { high: false, slow: false }) };
+  }
+  const { type, high, slow } = s.pending;
   const spec = CONFIG.obstacles[type];
-  const extraSpeed = spec.extraSpeed ?? 0;
+  const extraSpeed = slow ? spec.slowExtraSpeed : (spec.extraSpeed ?? 0);
+  const relSpeed = speed + extraSpeed;
   const x = CONFIG.width + 20;
-  const arrival = s.t + (x - CONFIG.playerX) / (speed + extraSpeed);
+  const arrival = s.t + (x - CONFIG.playerX) / relSpeed;
+  const o = { type, x, y: high ? spec.highY : spec.y, w: spec.w, h: spec.h, extraSpeed, arrival, high, slow, relSpeed };
 
-  // 間に合わない配置は出さず、次のステップで再判定する
-  if (s.lastType && arrival < s.lastArrival + requiredGapSec(s.lastType, type) * CONFIG.fairness.margin) {
+  // 間に合わない配置（速いうんちが前のうんちより先に届く配置も含む）は出さず、次のステップで再判定する
+  if (s.last && arrival < s.lastArrival + requiredGapSec(s.last, o) * CONFIG.fairness.margin) {
     return null;
   }
 
+  s.last = o;
   s.lastArrival = arrival;
-  s.lastType = type;
-  s.pendingType = null;
+  s.pending = null;
   const { jitter } = CONFIG.spawn;
   s.nextSpawnAt = s.t + spawnIntervalAt(T) * (1 + jitter * (s.rng() * 2 - 1));
-  return { type, x, y: spec.y, w: spec.w, h: spec.h, extraSpeed, arrival };
+  return o;
 }
