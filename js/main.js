@@ -2,7 +2,7 @@ import { CONFIG, DIFFICULTIES } from './config.js';
 import { createGame, stepGame, distanceMeters, isBlinking } from './game/game.js';
 import { loadBest, saveBest, loadSoundOn, saveSoundOn } from './game/storage.js';
 import { createAudio } from './audio.js';
-import { drawScene } from './render/scene.js';
+import { drawScene } from './render/seasons.js';
 import { drawPoop } from './render/sprites.js';
 import { drawCharacter } from './render/characters.js';
 import { DEFAULT_SETTINGS } from './game/settings.js';
@@ -22,6 +22,7 @@ let game = null;
 let pendingJump = false;
 let countdownLeft = 0;
 let clock = 0;
+let playClock = 0; // プレイ中だけ進む時計（停止中はアニメーションをその場で止める）
 let idleScroll = 0;
 let settings = { ...DEFAULT_SETTINGS };
 
@@ -164,6 +165,7 @@ function update(dt) {
     return;
   }
   if (screen !== 'playing') return;
+  playClock += dt;
   acc += dt;
   while (acc >= CONFIG.fixedDt && screen === 'playing') {
     const events = stepGame(game, CONFIG.fixedDt, pendingJump);
@@ -190,13 +192,12 @@ function render() {
   const s = canvas.width / CONFIG.width;
   ctx.setTransform(s, 0, 0, s, 0, 0);
   if (!game || screen === 'title' || screen === 'select') {
-    drawScene(ctx, idleScroll);
+    drawScene(ctx, settings.season, idleScroll, clock);
     drawPlayerCharacter({ y: 0 }, clock, false, -1);
     return;
   }
-  drawScene(ctx, game.distance);
-  // 走っていないときはアニメーションを止める
-  const t = screen === 'playing' ? clock : 0;
+  const t = playClock;
+  drawScene(ctx, settings.season, game.distance, t);
   for (const o of game.obstacles) drawPoop(ctx, o, t);
   drawPlayerCharacter(game.player, t, screen === 'playing' && isBlinking(game), game.elapsed - game.lastHitAt);
   drawHud(ctx, game.lives, distanceMeters(game));
