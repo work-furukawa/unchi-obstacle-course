@@ -2,9 +2,10 @@ import { CONFIG, DIFFICULTIES } from './config.js';
 import { createGame, stepGame, distanceMeters, isBlinking } from './game/game.js';
 import { loadBest, saveBest, loadSoundOn, saveSoundOn } from './game/storage.js';
 import { createAudio } from './audio.js';
-import { createPlayer } from './game/player.js';
 import { drawScene } from './render/scene.js';
-import { drawPlayer, drawPoop } from './render/sprites.js';
+import { drawPoop } from './render/sprites.js';
+import { drawCharacter } from './render/characters.js';
+import { DEFAULT_SETTINGS } from './game/settings.js';
 import { drawHud } from './render/hud.js';
 import { createInput } from './input.js';
 
@@ -22,7 +23,7 @@ let pendingJump = false;
 let countdownLeft = 0;
 let clock = 0;
 let idleScroll = 0;
-const idlePlayer = createPlayer();
+let settings = { ...DEFAULT_SETTINGS };
 
 const input = createInput(canvas, () => { pendingJump = true; });
 const audio = createAudio();
@@ -173,19 +174,31 @@ function update(dt) {
   }
 }
 
+function drawPlayerCharacter(p, t, blinking, hitAgo) {
+  drawCharacter(ctx, settings.character, {
+    x: CONFIG.playerX + CONFIG.player.w / 2,
+    feetY: CONFIG.groundY - p.y,
+    groundY: CONFIG.groundY,
+    onGround: p.y === 0,
+    t,
+    blinking,
+    hitAgo,
+  });
+}
+
 function render() {
   const s = canvas.width / CONFIG.width;
   ctx.setTransform(s, 0, 0, s, 0, 0);
   if (!game || screen === 'title' || screen === 'select') {
     drawScene(ctx, idleScroll);
-    drawPlayer(ctx, idlePlayer, clock, false, -1);
+    drawPlayerCharacter({ y: 0 }, clock, false, -1);
     return;
   }
   drawScene(ctx, game.distance);
   // 走っていないときはアニメーションを止める
   const t = screen === 'playing' ? clock : 0;
   for (const o of game.obstacles) drawPoop(ctx, o, t);
-  drawPlayer(ctx, game.player, t, screen === 'playing' && isBlinking(game), game.elapsed - game.lastHitAt);
+  drawPlayerCharacter(game.player, t, screen === 'playing' && isBlinking(game), game.elapsed - game.lastHitAt);
   drawHud(ctx, game.lives, distanceMeters(game));
 }
 
