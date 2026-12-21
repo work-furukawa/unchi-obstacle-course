@@ -68,6 +68,11 @@ export function drawPoop(ctx, o, t) {
     ctx.restore();
     return;
   }
+  if (o.type === 'pair') {
+    // 2つ並び: 地面のうんちを左右に1つずつ
+    for (const ux of [o.x, o.x + o.w - o.unitW]) drawPoop(ctx, { ...o, type: 'ground', x: ux, w: o.unitW }, t);
+    return;
+  }
   // 地面のうんちは少しだけぷるぷるする
   const wobble = 1 + Math.sin(t * 6 + o.x * 0.05) * 0.03;
   drawPoopUnit(ctx, cx, bottom, (o.w / 36) * wobble, (o.h / 38) / wobble);

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CONFIG } from '../js/config.js';
-import { intersects, playerRect, obstacleRect } from '../js/game/collision.js';
+import { intersects, playerRect, obstacleRect, obstacleRects } from '../js/game/collision.js';
 import { createPlayer } from '../js/game/player.js';
 
 test('重なる矩形は当たる', () => {
@@ -49,4 +49,23 @@ test('高いうんちは、ジャンプ中の人には当たる', () => {
   for (const y of [30, 60, 100]) { // 跳び始め（y<約20）はまだ頭の上を通る
     assert.equal(intersects(playerRect({ ...createPlayer(), y }), obstacleRect(highPoop())), true, `y=${y}`);
   }
+});
+
+test('2つ並びは当たり判定を2つ持ち、すき間には当たらない', () => {
+  const pair = { type: 'pair', x: 300, y: 0, w: 40 + 120, h: 36, unitW: 40 }; // 中心間 120px
+  const rects = obstacleRects(pair);
+  assert.equal(rects.length, 2);
+  const s = CONFIG.hitboxShrink;
+  assert.ok(Math.abs(rects[0].x - (300 + 40 * (1 - s) / 2)) < 1e-9);
+  assert.ok(Math.abs(rects[1].x - (300 + 160 - 40 + 40 * (1 - s) / 2)) < 1e-9);
+  // 人をすき間の真ん中に置く
+  const gapCenter = 300 + 20 + 60;
+  const p = { ...createPlayer() };
+  const pr = { ...playerRect(p), x: gapCenter - (CONFIG.player.w * s) / 2 };
+  assert.equal(rects.some((r) => intersects(pr, r)), false);
+});
+
+test('2つ並び以外の当たり判定は1つで、obstacleRect と同じ', () => {
+  const o = groundPoopAtPlayer();
+  assert.deepEqual(obstacleRects(o), [obstacleRect(o)]);
 });

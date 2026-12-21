@@ -2,7 +2,7 @@ import { CONFIG } from '../config.js';
 import { spawnIntervalAt } from './difficulty.js';
 import { airtimes } from './player.js';
 
-const TYPES = ['ground', 'flying', 'wall'];
+const TYPES = ['ground', 'flying', 'wall', 'pair'];
 
 export function createSpawner(rng) {
   return { rng, t: 0, nextSpawnAt: CONFIG.spawn.firstDelaySec, last: null, lastArrival: -Infinity, pending: null };
@@ -14,6 +14,14 @@ export function pickFlyingVariant(T, rng) {
   const high = T >= highFromT && rng() < highChance;
   const slow = rng() < slowChance;
   return { high, slow };
+}
+
+// 2つ並びの中心間の距離（px）。人の当たり判定がどちらかと重なっている時間が windowSec になるように、
+// 相対速度に合わせて広げる（距離を固定すると、速いほど簡単になってしまう）
+export function pairSpacingPx(relSpeed) {
+  const s = CONFIG.hitboxShrink;
+  const { w, windowSec } = CONFIG.obstacles.pair;
+  return windowSec * relSpeed - (CONFIG.player.w + w) * s;
 }
 
 // 高いうんちの当たり判定が、人の当たり判定と横に重なっている時間（秒）
@@ -76,8 +84,11 @@ export function stepSpawner(s, T, speed, dt) {
   const extraSpeed = slow ? spec.slowExtraSpeed : (spec.extraSpeed ?? 0);
   const relSpeed = speed + extraSpeed;
   const x = CONFIG.width + 20;
-  const arrival = s.t + (x - CONFIG.playerX) / relSpeed;
-  const o = { type, x, y: high ? spec.highY : spec.y, w: spec.w, h: spec.h, extraSpeed, arrival, high, slow, relSpeed };
+  const w = type === 'pair' ? spec.w + pairSpacingPx(relSpeed) : spec.w;
+  // 到達時刻 = うんちの中心が人の中心に届く時刻（2つ並びは並びの中心）
+  const arrival = s.t + (x + w / 2 - (CONFIG.playerX + CONFIG.player.w / 2)) / relSpeed;
+  const o = { type, x, y: high ? spec.highY : spec.y, w, h: spec.h, extraSpeed, arrival, high, slow, relSpeed };
+  if (type === 'pair') o.unitW = spec.w;
 
   // 間に合わない配置（速いうんちが前のうんちより先に届く配置も含む）は出さず、次のステップで再判定する
   if (s.last && arrival < s.lastArrival + requiredGapSec(s.last, o) * CONFIG.fairness.margin) {

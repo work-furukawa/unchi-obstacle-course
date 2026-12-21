@@ -2,7 +2,7 @@ import { CONFIG } from '../config.js';
 import { effectiveTime, speedAt } from './difficulty.js';
 import { createPlayer, tryJump, updatePlayer } from './player.js';
 import { createSpawner, stepSpawner } from './spawner.js';
-import { intersects, playerRect, obstacleRect } from './collision.js';
+import { intersects, playerRect, obstacleRects } from './collision.js';
 
 export function createGame(difficulty, rng = Math.random) {
   effectiveTime(difficulty, 0); // 不正な難易度はここで例外にする
@@ -42,7 +42,7 @@ export function stepGame(g, dt, jumpPressed) {
 
   if (g.elapsed >= g.invincibleUntil) {
     const pr = playerRect(g.player);
-    if (g.obstacles.some((o) => intersects(pr, obstacleRect(o)))) {
+    if (g.obstacles.some((o) => obstacleRects(o).some((r) => intersects(pr, r)))) {
       g.lives -= 1;
       g.lastHitAt = g.elapsed;
       g.invincibleUntil = g.elapsed + CONFIG.invincibleSec;
