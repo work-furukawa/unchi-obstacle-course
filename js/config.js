@@ -22,7 +22,7 @@ export const CONFIG = {
   speed: { base: 280, accelPerSec: 2, max: 800 },
 
   // うんちの出現間隔（秒）。公平性ルールの下限に達するのは T≈430（スピード上限の後）
-  spawn: { startInterval: 2.2, decayPerSec: 0.003, minInterval: 0.5, jitter: 0.25 },
+  spawn: { firstDelaySec: 1.0, startInterval: 2.2, decayPerSec: 0.003, minInterval: 0.5, jitter: 0.25 },
 
   // ジャンプの物理（px/s, px/s^2）
   physics: { gravity: 2400, jumpVelocity: 820, doubleJumpVelocity: 760 },
