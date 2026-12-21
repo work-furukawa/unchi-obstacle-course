@@ -54,21 +54,38 @@ function legs(ctx, pose, { y, w, h, color, spread = 4 }) {
   limb(ctx, spread, y, w, h, pose.onGround ? -s : -0.3, color);
 }
 
-// 顔（右向き）。(x, y) は後ろ側の目の位置
-function face(ctx, x, y, pose, { eye = '#4a3530', cheek = '#ffb3c7', cheekX = 11, eyeGap = 8 } = {}) {
-  circle(ctx, x, y, 1.8, eye);
-  circle(ctx, x + eyeGap, y, 1.8, eye);
-  if (cheek) ellipse(ctx, x + cheekX, y + 5, 3, 1.8, cheek);
-  ctx.strokeStyle = eye;
+// 顔（右向き）。eyes: 目の位置の配列、cheek: ほっぺの位置、mouth: 口の左端
+function face(ctx, pose, { eyes, cheek, mouth, eye = '#4a3530', mouthColor = eye }) {
+  for (const [x, y] of eyes) circle(ctx, x, y, 1.9, eye);
+  if (cheek) ellipse(ctx, cheek[0], cheek[1], 3, 1.8, '#ffb3c7');
+  const [mx, my] = mouth;
+  ctx.strokeStyle = mouthColor;
   ctx.lineWidth = 1.2;
   ctx.lineCap = 'round';
   ctx.beginPath();
   if (pose.surprised) {
-    ctx.arc(x + 4, y + 7, 2, 0, TAU); // びっくり口
+    ctx.arc(mx + 2, my + 1, 2, 0, TAU); // びっくり口
   } else {
-    ctx.moveTo(x + 2, y + 6);
-    ctx.quadraticCurveTo(x + 4, y + 8, x + 6, y + 6);
+    ctx.moveTo(mx, my);
+    ctx.quadraticCurveTo(mx + 2, my + 2, mx + 4, my);
   }
+  ctx.stroke();
+}
+
+function tri(ctx, color, points) {
+  shape(ctx, color, (c) => {
+    c.moveTo(...points[0]);
+    for (const p of points.slice(1)) c.lineTo(...p);
+    c.closePath();
+  });
+}
+
+function strokePath(ctx, color, width, path) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  path(ctx);
   ctx.stroke();
 }
 
@@ -99,7 +116,7 @@ function drawWoman(ctx, pose) {
     c.moveTo(-14, -70); c.lineTo(-19, -74); c.lineTo(-19, -66); c.closePath();
     c.moveTo(-14, -70); c.lineTo(-9, -74); c.lineTo(-9, -66); c.closePath();
   });
-  face(ctx, -2, -58, pose);
+  face(ctx, pose, { eyes: [[-2, -58], [6, -58]], cheek: [9, -53], mouth: [0, -52] });
 }
 
 function drawMan(ctx, pose) {
@@ -116,7 +133,7 @@ function drawMan(ctx, pose) {
     c.quadraticCurveTo(10, -69, 0, -69);
     c.quadraticCurveTo(-8, -69, -14, -62);
   });
-  face(ctx, -2, -59, pose);
+  face(ctx, pose, { eyes: [[-2, -59], [6, -59]], cheek: [9, -54], mouth: [0, -53] });
 }
 
 function drawChild(ctx, pose) {
@@ -139,21 +156,120 @@ function drawChild(ctx, pose) {
     c.closePath();
   });
   circle(ctx, 1, -70, 2.5, '#ffffff');
-  face(ctx, -1, -50, pose);
+  face(ctx, pose, { eyes: [[-1, -50], [7, -50]], cheek: [10, -45], mouth: [1, -44] });
 }
 
-// 動物は Task 3 で本実装に差し替える（それまでは女性と同じ）
-const placeholder = drawWoman;
+// ---- 動物（縦長の枠に収まる立ち姿のちびキャラ） ----
+// しっぽを走りに合わせて少し揺らす
+const wag = (pose) => (pose.onGround ? Math.sin(pose.t * 12) * 2 : 0);
+
+function drawDog(ctx, pose) {
+  const w = wag(pose);
+  strokePath(ctx, '#f3d3a6', 5, (c) => { c.moveTo(-12, -28); c.quadraticCurveTo(-22, -34, -20 + w, -44); });
+  legs(ctx, pose, { y: -16, w: 7, h: 15, color: '#e9c08f' });
+  ellipse(ctx, 0, -24, 13, 12, '#f3d3a6');
+  ellipse(ctx, 2, -22, 7, 8, '#fff1dc');
+  circle(ctx, 0, -48, 16, '#f3d3a6');
+  ellipse(ctx, -13, -48, 5, 11, '#c9a27a', 0.26);
+  ellipse(ctx, 10, -41, 8, 6, '#fff1dc');
+  ellipse(ctx, 15, -43, 3, 2.2, '#5a3d33');
+  face(ctx, pose, { eyes: [[0, -51], [8, -51]], cheek: [-6, -43], mouth: [8, -38] });
+}
+
+function drawCat(ctx, pose) {
+  const w = wag(pose);
+  strokePath(ctx, '#d9d2e6', 5, (c) => {
+    c.moveTo(-11, -22);
+    c.quadraticCurveTo(-24, -24, -22, -40);
+    c.quadraticCurveTo(-21 + w, -46, -16 + w, -44);
+  });
+  legs(ctx, pose, { y: -16, w: 7, h: 15, color: '#cbc3da' });
+  ellipse(ctx, 0, -24, 12, 12, '#d9d2e6');
+  ellipse(ctx, 2, -22, 6, 8, '#ffffff');
+  tri(ctx, '#d9d2e6', [[-13, -54], [-10, -71], [-1, -60]]);
+  tri(ctx, '#d9d2e6', [[3, -61], [12, -71], [15, -53]]);
+  tri(ctx, '#ffc4d4', [[-10, -57], [-9, -66], [-4, -60]]);
+  tri(ctx, '#ffc4d4', [[5, -60], [11, -66], [12, -56]]);
+  circle(ctx, 0, -48, 15, '#d9d2e6');
+  tri(ctx, '#ff9fb8', [[11, -45], [13, -43], [15, -45]]);
+  strokePath(ctx, '#a99fbb', 0.9, (c) => {
+    c.moveTo(16, -44); c.lineTo(24, -46);
+    c.moveTo(16, -42); c.lineTo(24, -41);
+  });
+  face(ctx, pose, { eyes: [[0, -49], [8, -49]], cheek: [-5, -42], mouth: [10, -40] });
+}
+
+function drawGorilla(ctx, pose) {
+  const s = swingOf(pose);
+  legs(ctx, pose, { y: -16, w: 8, h: 15, color: '#7a7486', spread: 5 });
+  limb(ctx, -16, -40, 8, 26, 0.17 - s * 0.3, '#7a7486');
+  ellipse(ctx, 0, -28, 16, 15, '#8a8396');
+  ellipse(ctx, 3, -26, 9, 9, '#b0a8ba');
+  limb(ctx, 15, -40, 8, 26, -0.35 + s * 0.3, '#9a93a6');
+  circle(ctx, 0, -52, 14, '#8a8396');
+  ellipse(ctx, 5, -49, 10, 9, '#e3d6cb');
+  strokePath(ctx, '#6b6577', 2.5, (c) => { c.moveTo(-3, -56); c.quadraticCurveTo(4, -60, 13, -56); });
+  circle(ctx, 4, -47, 1, '#6b6577');
+  circle(ctx, 8, -47, 1, '#6b6577');
+  face(ctx, pose, { eyes: [[1, -53], [9, -53]], cheek: [-4, -45], mouth: [4, -43] });
+}
+
+function drawRabbit(ctx, pose) {
+  circle(ctx, -11, -20, 5, '#ffffff');
+  legs(ctx, pose, { y: -14, w: 7, h: 13, color: '#f3e9ef' });
+  ellipse(ctx, 0, -23, 11, 11, '#fffafc');
+  // 耳は走るたびに少し揺れる
+  const flop = pose.onGround ? Math.sin(pose.t * 18) * 0.05 : -0.1;
+  for (const [x, y, rot] of [[-5, -74, -0.17], [5, -75, 0.21]]) {
+    ellipse(ctx, x, y, 4.5, 14, '#fffafc', rot + flop);
+    ellipse(ctx, x, y, 2, 10, '#ffc4d4', rot + flop);
+  }
+  circle(ctx, 0, -48, 14, '#fffafc');
+  tri(ctx, '#ff9fb8', [[11, -45], [13, -43], [15, -45]]);
+  face(ctx, pose, { eyes: [[0, -49], [8, -49]], eye: '#d06a8a', mouthColor: '#b07a8a', cheek: [-5, -42], mouth: [10, -40] });
+}
+
+function drawHorse(ctx, pose) {
+  const w = wag(pose);
+  strokePath(ctx, '#9a6b4f', 6, (c) => { c.moveTo(-11, -30); c.quadraticCurveTo(-24, -28, -22 + w, -12); });
+  // 脚とひづめ
+  const s = swingOf(pose);
+  for (const [x, angle] of [[-4, s], [4, pose.onGround ? -s : -0.3]]) {
+    ctx.save();
+    ctx.translate(x, -18);
+    ctx.rotate(angle);
+    rrect(ctx, -3, 0, 6, 17, 3, '#d9a67f');
+    rrect(ctx, -3.5, 14, 7, 4, 1, '#7a5a4a');
+    ctx.restore();
+  }
+  ellipse(ctx, 0, -27, 13, 12, '#e2b48f');
+  ellipse(ctx, 4, -52, 11, 16, '#e2b48f', 0.44);
+  ellipse(ctx, 13, -42, 8, 7, '#f2d2b6');
+  circle(ctx, 16, -43, 1.1, '#7a5a4a');
+  tri(ctx, '#e2b48f', [[-4, -68], [-1, -78], [4, -67]]);
+  shape(ctx, '#9a6b4f', (c) => { // たてがみ
+    c.moveTo(-6, -66);
+    c.quadraticCurveTo(-14, -56, -10, -40);
+    c.quadraticCurveTo(-6, -50, -2, -58);
+    c.closePath();
+  });
+  shape(ctx, '#9a6b4f', (c) => { // 前髪
+    c.moveTo(-4, -68);
+    c.quadraticCurveTo(2, -72, 6, -66);
+    c.quadraticCurveTo(0, -64, -4, -68);
+  });
+  face(ctx, pose, { eyes: [[6, -55]], cheek: [2, -47], mouth: [11, -38] });
+}
 
 export const CHARACTERS = {
   man: { name: '男性', draw: drawMan },
   woman: { name: '女性', draw: drawWoman },
   child: { name: '子供', draw: drawChild },
-  dog: { name: '犬', draw: placeholder },
-  cat: { name: '猫', draw: placeholder },
-  gorilla: { name: 'ゴリラ', draw: placeholder },
-  rabbit: { name: 'うさぎ', draw: placeholder },
-  horse: { name: '馬', draw: placeholder },
+  dog: { name: '犬', draw: drawDog },
+  cat: { name: '猫', draw: drawCat },
+  gorilla: { name: 'ゴリラ', draw: drawGorilla },
+  rabbit: { name: 'うさぎ', draw: drawRabbit },
+  horse: { name: '馬', draw: drawHorse },
 };
 
 // 影・点滅・被弾の跳ねなど、全キャラ共通の演出をつけて描く

@@ -46,3 +46,12 @@ test('被弾直後はびっくり顔になる（描画が変わる）', () => {
     assert.notDeepEqual(callsFor(id, { hitAgo: 0.1 }), callsFor(id, {}), id);
   }
 });
+
+test('8 キャラはそれぞれ違う描画をする', () => {
+  const seen = new Map();
+  for (const id of CHARACTER_IDS) {
+    const key = JSON.stringify(callsFor(id, {}));
+    assert.ok(!seen.has(key), `${id} は ${seen.get(key)} と同じ描画`);
+    seen.set(key, id);
+  }
+});
