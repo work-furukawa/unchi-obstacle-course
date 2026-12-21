@@ -3,6 +3,8 @@
 ジャンプでうんちをよけて、どこまで走れるかな？
 1〜3分で遊べる、かわいい暇つぶしゲームです。PC とスマホ（横持ち）で遊べます。
 
+**▶ 遊ぶ: https://work-furukawa.github.io/unchi-obstacle-course/**
+
 ## 遊び方
 
 - **ジャンプ**: スペースキー / ↑キー / クリック / タップ
@@ -53,6 +55,10 @@ npm test
 数値を変えたら `npm test` を実行してください。壁が二段ジャンプでしか越えられないこと、どの配置も避けられること（自動プレイで 300 秒ノーミス）などを確認します。
 
 ## GitHub Pages で公開する
+
+公開中: https://work-furukawa.github.io/unchi-obstacle-course/ （`main` にマージすると数分で反映されます）
+
+設定のしかた:
 
 1. リポジトリの **Settings → Pages** を開く
 2. **Build and deployment** の Source を **Deploy from a branch** にする
