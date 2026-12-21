@@ -1,3 +1,5 @@
+import { normalizeSettings } from './settings.js';
+
 // 自己ベストとサウンド設定の保存。localStorage が使えない環境でも落ちないようにする
 
 function defaultStorage() {
@@ -45,4 +47,17 @@ export function loadSoundOn(storage = defaultStorage()) {
 
 export function saveSoundOn(on, storage = defaultStorage()) {
   write(storage, 'unchi.sound', on ? '1' : '0');
+}
+
+export function loadSettings(storage = defaultStorage()) {
+  return normalizeSettings({
+    character: read(storage, 'unchi.character'),
+    season: read(storage, 'unchi.season'),
+  });
+}
+
+export function saveSettings(settings, storage = defaultStorage()) {
+  const { character, season } = normalizeSettings(settings);
+  write(storage, 'unchi.character', character);
+  write(storage, 'unchi.season', season);
 }

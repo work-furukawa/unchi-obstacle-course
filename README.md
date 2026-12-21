@@ -11,6 +11,10 @@
 - うんちに 3 回ぶつかるとゲームオーバー。走った距離がスコアになります
 - うんちは 3 種類: 地面に置いてある・飛んでくる・壁のように積まれている（二段ジャンプでしか越えられない）
 - 難易度は easy / normal / hard / super / hell の 5 段階。ある難易度の 1 分後が、次の難易度の開始状態です
+- タイトル画面の「せってい」で、見た目を選べます（選んだ内容は次回も引き継がれます）
+  - キャラクター: 男性・女性・子供・犬・猫・ゴリラ・うさぎ・馬
+  - 背景: 春・夏・秋・冬
+  - 変わるのは見た目だけで、難しさは変わりません
 
 ## ローカルで動かす
 
@@ -56,8 +60,8 @@ npm test
 index.html        画面（canvas + メニュー）
 css/style.css     レイアウト
 js/config.js      調整用パラメータ
-js/game/          ゲームロジック（DOM に依存しない。テスト対象）
-js/render/        Canvas 描画
+js/game/          ゲームロジック・設定の定義と保存（DOM に依存しない。テスト対象）
+js/render/        Canvas 描画（characters.js: キャラクター、seasons.js: 季節の背景、sprites.js: うんち、hud.js: ハートと距離）
 js/input.js       入力
 js/audio.js       効果音・BGM（Web Audio で生成）
 js/main.js        起動・ループ・画面遷移
