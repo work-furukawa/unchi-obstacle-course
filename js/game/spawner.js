@@ -5,7 +5,7 @@ import { airtimes } from './player.js';
 const TYPES = ['ground', 'flying', 'wall'];
 
 export function createSpawner(rng) {
-  return { rng, t: 0, nextSpawnAt: CONFIG.spawn.firstDelaySec, lastArrival: -Infinity, lastType: null };
+  return { rng, t: 0, nextSpawnAt: CONFIG.spawn.firstDelaySec, lastArrival: -Infinity, lastType: null, pendingType: null };
 }
 
 // 実効時間 T に応じた重みでうんちの種類を選ぶ
@@ -45,7 +45,10 @@ export function stepSpawner(s, T, speed, dt) {
   s.t += dt;
   if (s.t < s.nextSpawnAt) return null;
 
-  const type = pickType(T, s.rng);
+  // 種類は出現のチャンスごとに1回だけ決め、置けるまで保持する
+  // （毎ステップ選び直すと、間隔の短い地面うんちばかりが先に通ってしまう）
+  s.pendingType ??= pickType(T, s.rng);
+  const type = s.pendingType;
   const spec = CONFIG.obstacles[type];
   const extraSpeed = spec.extraSpeed ?? 0;
   const x = CONFIG.width + 20;
@@ -58,6 +61,7 @@ export function stepSpawner(s, T, speed, dt) {
 
   s.lastArrival = arrival;
   s.lastType = type;
+  s.pendingType = null;
   const { jitter } = CONFIG.spawn;
   s.nextSpawnAt = s.t + spawnIntervalAt(T) * (1 + jitter * (s.rng() * 2 - 1));
   return { type, x, y: spec.y, w: spec.w, h: spec.h, extraSpeed, arrival };

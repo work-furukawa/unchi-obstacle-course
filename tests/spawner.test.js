@@ -88,3 +88,15 @@ test('スピード上限後も出現数が増える（hell 60〜120秒 > 0〜60�
   }
   assert.ok(late > early, `late=${late} early=${early}`);
 });
+
+test('終盤（T=500〜600）でも壁と飛んでくるうんちが出続ける（地面うんちだけにならない）', () => {
+  const counts = { ground: 0, flying: 0, wall: 0 };
+  for (let seed = 1; seed <= 20; seed++) {
+    for (const { o, elapsed } of simulate('hell', seed, 360)) {
+      if (elapsed >= 260) counts[o.type]++; // T = 240 + elapsed ≥ 500
+    }
+  }
+  const total = counts.ground + counts.flying + counts.wall;
+  assert.ok(counts.wall / total >= 0.1, JSON.stringify(counts));
+  assert.ok(counts.flying / total >= 0.1, JSON.stringify(counts));
+});

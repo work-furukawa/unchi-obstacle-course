@@ -30,11 +30,12 @@ export function createAudio() {
       master.gain.value = 0.35;
       master.connect(ac.destination);
     }
-    if (ac.state === 'suspended') ac.resume();
+    if (ac.state !== 'running') ac.resume(); // suspended / iOS の interrupted から戻す
     if (wantBgm) startBgm();
   }
   // 保存された設定が ON でも、実際に鳴らせるのは最初のユーザー操作のあと
-  for (const type of ['pointerdown', 'keydown']) {
+  // タッチの pointerdown はユーザー操作として扱われないので、pointerup / touchend / click でも解禁する
+  for (const type of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) {
     window.addEventListener(type, ensureContext, { capture: true });
   }
 
