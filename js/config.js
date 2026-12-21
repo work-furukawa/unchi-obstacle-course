@@ -33,9 +33,13 @@ export const CONFIG = {
   // うんち（y は下端の地面からの高さ）
   obstacles: {
     ground: { w: 40, h: 36, y: 0 },
-    flying: { w: 40, h: 36, y: 34, extraSpeed: 220 },
+    // y: 低い（跳んで越える）、highY: 高い（立ったままくぐる）。extraSpeed: 速い、slowExtraSpeed: 遅い
+    flying: { w: 40, h: 36, y: 34, highY: 80, extraSpeed: 220, slowExtraSpeed: 40 },
     wall: { w: 44, h: 180, y: 0 }, // 3段重ね
   },
+
+  // 飛んでくるうんちの高さと速さの選び方。高いうんちは実効時間 highFromT から出る
+  flyingVariants: { highFromT: 40, highChance: 0.4, slowChance: 0.5 },
 
   // 実効時間 T が fromT 以上のときに使う出現比率（後勝ち）
   typeWeights: [

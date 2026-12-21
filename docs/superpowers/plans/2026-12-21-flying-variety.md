@@ -47,7 +47,7 @@
 
 `tests/collision.test.js` に追加:
 - `高いうんちは、立っている人の頭の上を通る（当たらない）`: `{ x: CONFIG.playerX, y: CONFIG.obstacles.flying.highY, w: 40, h: 36 }` と `createPlayer()` が `intersects` しない
-- `高いうんちは、ジャンプ中の人には当たる`: プレイヤー `y` が 20, 60, 100 のどれでも `intersects` する
+- `高いうんちは、ジャンプ中の人には当たる`: プレイヤー `y` が 30, 60, 100 のどれでも `intersects` する
 
 `tests/spawner.test.js`:
 - 公平性テストを `requiredGapSec(prev, cur)`（うんちそのもの）に変える。シードは今の 20 のまま

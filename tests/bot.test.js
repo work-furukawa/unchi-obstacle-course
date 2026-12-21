@@ -9,15 +9,18 @@ const DT = CONFIG.fixedDt;
 const { gravity: g, jumpVelocity: v1, doubleJumpVelocity: v2 } = CONFIG.physics;
 const playerCenter = CONFIG.playerX + CONFIG.player.w / 2;
 
-// 単純なボット: 次のうんちの中心が届く時刻に合わせて頂点が来るように跳ぶ。壁は1段目の頂点で二段ジャンプ
+// 単純なボット: 次のうんちの中心が届く時刻に合わせて頂点が来るように跳ぶ。壁は1段目の頂点で二段ジャンプ。高いうんちでは跳ばない
 function botJump(game) {
   const p = game.player;
   const speed = speedAt(effectiveTime(game.difficulty, game.elapsed));
-  const next = game.obstacles
+  // 次のうんち = まだ人を通り過ぎていないうんちのうち、人に届くのが一番早いもの（速さが違うので x の順とは限らない）
+  const ahead = game.obstacles
     .filter((o) => o.x + o.w > CONFIG.playerX)
-    .sort((a, b) => a.x - b.x)[0];
-  if (!next) return false;
-  const tCenter = (next.x + next.w / 2 - playerCenter) / (speed + next.extraSpeed);
+    .map((o) => ({ o, t: (o.x + o.w / 2 - playerCenter) / (speed + o.extraSpeed) }))
+    .sort((a, b) => a.t - b.t)[0];
+  if (!ahead) return false;
+  const { o: next, t: tCenter } = ahead;
+  if (next.high) return false; // 高いうんちは跳ばずにくぐる
   if (p.jumps === 0) {
     const lead = next.type === 'wall' ? v1 / g + v2 / g : v1 / g;
     return tCenter <= lead;
