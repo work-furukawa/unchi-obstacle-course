@@ -1,6 +1,7 @@
 import { CONFIG, DIFFICULTIES } from './config.js';
 import { createGame, stepGame, distanceMeters, isBlinking } from './game/game.js';
-import { loadBest, saveBest } from './game/storage.js';
+import { loadBest, saveBest, loadSoundOn, saveSoundOn } from './game/storage.js';
+import { createAudio } from './audio.js';
 import { createPlayer } from './game/player.js';
 import { drawScene } from './render/scene.js';
 import { drawPlayer, drawPoop } from './render/sprites.js';
@@ -24,6 +25,14 @@ let idleScroll = 0;
 const idlePlayer = createPlayer();
 
 const input = createInput(canvas, () => { pendingJump = true; });
+const audio = createAudio();
+
+function updateSoundButton() {
+  $('btn-sound').textContent = audio.isOn() ? '🔊' : '🔇';
+  $('btn-sound').setAttribute('aria-label', audio.isOn() ? 'サウンドをオフ' : 'サウンドをオン');
+}
+audio.setOn(loadSoundOn());
+updateSoundButton();
 
 // ---- 画面遷移 ----
 function setScreen(name) {
@@ -35,10 +44,13 @@ function setScreen(name) {
   $('hud-buttons').hidden = !(name === 'countdown' || name === 'playing');
   input.enabled = name === 'playing';
   pendingJump = false; // カウントダウン中・停止中の入力を溜め込まない
+  if (name === 'playing') audio.startBgm();
+  else audio.stopBgm();
   if (name === 'select') renderDifficultyList();
   if (name === 'countdown') {
     countdownLeft = COUNTDOWN_SEC;
     $('countdown-num').textContent = String(COUNTDOWN_SEC);
+    audio.play('countdown');
   }
 }
 
@@ -82,6 +94,12 @@ function renderDifficultyList() {
 // ---- ボタン ----
 $('btn-start').addEventListener('click', () => setScreen('select'));
 $('btn-pause').addEventListener('click', pause);
+$('btn-sound').addEventListener('click', () => {
+  audio.setOn(!audio.isOn());
+  saveSoundOn(audio.isOn());
+  updateSoundButton();
+  if (audio.isOn() && screen === 'playing') audio.startBgm();
+});
 function resume() {
   if (screen === 'paused') setScreen('countdown');
 }
@@ -133,8 +151,11 @@ function update(dt) {
   }
   if (screen === 'countdown') {
     if (portrait.matches) return;
+    const shown = Math.max(1, Math.ceil(countdownLeft));
     countdownLeft -= dt;
-    $('countdown-num').textContent = String(Math.max(1, Math.ceil(countdownLeft)));
+    const next = Math.max(1, Math.ceil(countdownLeft));
+    if (next !== shown && countdownLeft > 0) audio.play('countdown');
+    $('countdown-num').textContent = String(next);
     if (countdownLeft <= 0) {
       setScreen('playing');
       acc = 0;
@@ -147,6 +168,7 @@ function update(dt) {
     const events = stepGame(game, CONFIG.fixedDt, pendingJump);
     pendingJump = false;
     acc -= CONFIG.fixedDt;
+    for (const e of events) audio.play(e);
     if (events.includes('gameover')) finishGame();
   }
 }
