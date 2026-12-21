@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>設定画面 見た目の承認案</title>
+<style>body{font-family:system-ui,sans-serif;margin:24px;color:#333}.cards{display:grid;gap:16px}.card{border:1px solid #ddd;border-radius:12px;overflow:hidden}.card-body{padding:8px 12px}.card-body h3{margin:4px 0}.card-body p{margin:0;color:#666;font-size:14px}.subtitle{color:#666}</style></head><body>
+<h2>キャラクター8種類と、背景4種類の見た目の案</h2>
+<p class="subtitle">どれも図形だけで描いた「パステル・ゆるかわ」です。当たり判定はみんな共通なので、動物も縦長のちびキャラにしています。2026-12-21 にユーザーが承認した案。</p>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="poop">
+      <ellipse cx="0" cy="0" rx="18" ry="8" fill="#c99a7a"/>
+      <ellipse cx="0" cy="-9" rx="13" ry="7" fill="#d4a888"/>
+      <ellipse cx="0" cy="-17" rx="8" ry="5.5" fill="#ddb596"/>
+      <path d="M-3 -21 Q2 -31 5 -23Z" fill="#ddb596"/>
+      <circle cx="-5" cy="-3" r="1.8" fill="#5a3d33"/><circle cx="5" cy="-3" r="1.8" fill="#5a3d33"/>
+      <path d="M-3 2 Q0 5 3 2" stroke="#5a3d33" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="-10" cy="1" rx="3" ry="1.6" fill="#ffb3c7" opacity=".8"/><ellipse cx="10" cy="1" rx="3" ry="1.6" fill="#ffb3c7" opacity=".8"/>
+    </g>
+    <g id="shadow"><ellipse cx="0" cy="1" rx="15" ry="3" fill="#000" opacity=".08"/></g>
+    <g id="face-r">
+      <circle cx="-1" cy="0" r="1.8" fill="#4a3530"/><circle cx="7" cy="0" r="1.8" fill="#4a3530"/>
+      <ellipse cx="11" cy="5" rx="3" ry="1.8" fill="#ffb3c7"/>
+      <path d="M2 6 Q4 8 6 6" stroke="#4a3530" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>
+
+<h3>キャラクター</h3>
+<div class="cards" style="grid-template-columns:repeat(4,1fr)">
+
+  <div class="card" data-choice="man">
+    <div class="card-image" style="background:#fdf3f7;padding:8px"><svg viewBox="-40 -92 80 98" width="100%" height="140">
+      <use href="#shadow"/>
+      <rect x="-8" y="-24" width="7" height="22" rx="3.5" fill="#6f86b8" transform="rotate(20 -4 -24)"/>
+      <rect x="1" y="-24" width="7" height="22" rx="3.5" fill="#6f86b8" transform="rotate(-20 4 -24)"/>
+      <rect x="-12" y="-48" width="24" height="28" rx="9" fill="#9fc3f0"/>
+      <rect x="-3" y="-44" width="6" height="18" rx="3" fill="#b5d2f5" transform="rotate(25 0 -44)"/>
+      <circle cx="0" cy="-60" r="14" fill="#ffe2cf"/>
+      <path d="M-14 -62 Q-13 -77 1 -75 Q14 -74 14 -63 Q10 -69 0 -69 Q-8 -69 -14 -62Z" fill="#4a3a35"/>
+      <use href="#face-r" x="0" y="-59"/>
+    </svg></div>
+    <div class="card-body"><h3>男性</h3><p>短い黒髪、水色のシャツ</p></div>
+  </div>
+
+  <div class="card" data-choice="woman">
+    <div class="card-image" style="background:#fdf3f7;padding:8px"><svg viewBox="-40 -92 80 98" width="100%" height="140">
+      <use href="#shadow"/>
+      <rect x="-7" y="-20" width="6" height="18" rx="3" fill="#ffe2cf" transform="rotate(20 -4 -20)"/>
+      <rect x="1" y="-20" width="6" height="18" rx="3" fill="#ffe2cf" transform="rotate(-20 4 -20)"/>
+      <path d="M-11 -28 L-16 -16 Q0 -12 16 -16 L11 -28Z" fill="#ff9fb8"/>
+      <rect x="-11" y="-47" width="22" height="22" rx="9" fill="#ffb4c8"/>
+      <ellipse cx="-15" cy="-58" rx="5" ry="9" fill="#7a5a4a"/>
+      <circle cx="0" cy="-59" r="14" fill="#ffe2cf"/>
+      <path d="M-14 -61 Q-12 -77 2 -74 Q14 -73 14 -61 Q8 -67 -2 -67 Q-10 -67 -14 -61Z" fill="#7a5a4a"/>
+      <path d="M-14 -70 l-5 -4 l0 8z M-14 -70 l5 -4 l0 8z" fill="#ff8fab"/>
+      <use href="#face-r" x="0" y="-58"/>
+    </svg></div>
+    <div class="card-body"><h3>女性（最初の状態）</h3><p>今のキャラを元に、ポニーテールとリボン、ワンピース</p></div>
+  </div>
+
+  <div class="card" data-choice="child">
+    <div class="card-image" style="background:#fdf3f7;padding:8px"><svg viewBox="-40 -92 80 98" width="100%" height="140">
+      <use href="#shadow"/>
+      <rect x="-7" y="-18" width="6" height="16" rx="3" fill="#8fc8a0" transform="rotate(20 -4 -18)"/>
+      <rect x="1" y="-18" width="6" height="16" rx="3" fill="#8fc8a0" transform="rotate(-20 4 -18)"/>
+      <rect x="-10" y="-38" width="20" height="22" rx="8" fill="#ffe08a"/>
+      <circle cx="0" cy="-52" r="15" fill="#ffe2cf"/>
+      <path d="M-15 -55 Q-14 -71 1 -70 Q15 -70 15 -56Z" fill="#ff9a8a"/>
+      <path d="M10 -57 Q20 -58 24 -55 Q18 -53 10 -54Z" fill="#ff9a8a"/>
+      <circle cx="1" cy="-70" r="2.5" fill="#fff"/>
+      <use href="#face-r" x="0" y="-50"/>
+    </svg></div>
+    <div class="card-body"><h3>子供</h3><p>少し小さめ、黄色いシャツと赤い帽子</p></div>
+  </div>
+
+  <div class="card" data-choice="dog">
+    <div class="card-image" style="background:#fdf3f7;padding:8px"><svg viewBox="-40 -92 80 98" width="100%" height="140">
+      <use href="#shadow"/>
+      <path d="M-12 -28 Q-22 -34 -20 -44" stroke="#f3d3a6" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="-8" y="-16" width="7" height="15" rx="3.5" fill="#e9c08f" transform="rotate(20 -4 -16)"/>
+      <rect x="1" y="-16" width="7" height="15" rx="3.5" fill="#e9c08f" transform="rotate(-20 4 -16)"/>
+      <ellipse cx="0" cy="-24" rx="13" ry="12" fill="#f3d3a6"/>
+      <ellipse cx="2" cy="-22" rx="7" ry="8" fill="#fff1dc"/>
+      <circle cx="0" cy="-48" r="16" fill="#f3d3a6"/>
+      <ellipse cx="-13" cy="-48" rx="5" ry="11" fill="#c9a27a" transform="rotate(15 -13 -48)"/>
+      <ellipse cx="10" cy="-41" rx="8" ry="6" fill="#fff1dc"/>
+      <ellipse cx="15" cy="-43" rx="3" ry="2.2" fill="#5a3d33"/>
+      <circle cx="0" cy="-51" r="1.9" fill="#4a3530"/><circle cx="8" cy="-51" r="1.9" fill="#4a3530"/>
+      <ellipse cx="-6" cy="-43" rx="3" ry="1.8" fill="#ffb3c7"/>
+      <path d="M8 -38 Q11 -36 14 -38" stroke="#4a3530" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    </svg></div>
+    <div class="card-body"><h3>犬</h3><p>クリーム色、たれ耳、しっぽ</p></div>
+  </div>
+
+  <div class="card" data-choice="cat">
+    <div class="card-image" style="background:#fdf3f7;padding:8px"><svg viewBox="-40 -92 80 98" width="100%" height="140">
+      <use href="#shadow"/>
+      <path d="M-11 -22 Q-24 -24 -22 -40 Q-21 -46 -16 -44" stroke="#d9d2e6" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="-8" y="-16" width="7" height="15" rx="3.5" fill="#cbc3da" transform="rotate(20 -4 -16)"/>
+      <rect x="1" y="-16" width="7" height="15" rx="3.5" fill="#cbc3da" transform="rotate(-20 4 -16)"/>
+      <ellipse cx="0" cy="-24" rx="12" ry="12" fill="#d9d2e6"/>
+      <ellipse cx="2" cy="-22" rx="6" ry="8" fill="#fff"/>
+      <path d="M-13 -54 L-10 -71 L-1 -60Z M3 -61 L12 -71 L15 -53Z" fill="#d9d2e6"/>
+      <path d="M-10 -57 L-9 -66 L-4 -60Z M5 -60 L11 -66 L12 -56Z" fill="#ffc4d4"/>
+      <circle cx="0" cy="-48" r="15" fill="#d9d2e6"/>
+      <circle cx="0" cy="-49" r="1.9" fill="#4a3530"/><circle cx="8" cy="-49" r="1.9" fill="#4a3530"/>
+      <path d="M11 -45 l2 2 l2 -2z" fill="#ff9fb8"/>
+      <path d="M10 -41 Q12 -39 13 -41 Q14 -39 16 -41" stroke="#4a3530" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+      <g stroke="#a99fbb" stroke-width="0.9" stroke-linecap="round"><line x1="16" y1="-44" x2="24" y2="-46"/><line x1="16" y1="-42" x2="24" y2="-41"/></g>
+      <ellipse cx="-5" cy="-42" rx="3" ry="1.8" fill="#ffb3c7"/>
+    </svg></div>
+    <div class="card-body"><h3>猫</h3><p>うすむらさき色、とがった耳、ひげ</p></div>
+  </div>
+
+  <div class="card" data-choice="gorilla">
+    <div class="card-image" style="background:#fdf3f7;padding:8px"><svg viewBox="-40 -92 80 98" width="100%" height="140">
+      <use href="#shadow"/>
+      <rect x="-9" y="-16" width="8" height="15" rx="4" fill="#7a7486" transform="rotate(15 -5 -16)"/>
+      <rect x="1" y="-16" width="8" height="15" rx="4" fill="#7a7486" transform="rotate(-15 5 -16)"/>
+      <rect x="-20" y="-40" width="8" height="26" rx="4" fill="#7a7486" transform="rotate(10 -16 -40)"/>
+      <ellipse cx="0" cy="-28" rx="16" ry="15" fill="#8a8396"/>
+      <ellipse cx="3" cy="-26" rx="9" ry="9" fill="#b0a8ba"/>
+      <rect x="11" y="-40" width="8" height="26" rx="4" fill="#9a93a6" transform="rotate(-20 15 -40)"/>
+      <circle cx="0" cy="-52" r="14" fill="#8a8396"/>
+      <ellipse cx="5" cy="-49" rx="10" ry="9" fill="#e3d6cb"/>
+      <path d="M-3 -56 Q4 -60 13 -56" stroke="#6b6577" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="1" cy="-53" r="1.8" fill="#4a3530"/><circle cx="9" cy="-53" r="1.8" fill="#4a3530"/>
+      <circle cx="4" cy="-47" r="1" fill="#6b6577"/><circle cx="8" cy="-47" r="1" fill="#6b6577"/>
+      <path d="M3 -43 Q6 -41 9 -43" stroke="#4a3530" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="-4" cy="-45" rx="3" ry="1.8" fill="#ffb3c7"/>
+    </svg></div>
+    <div class="card-body"><h3>ゴリラ</h3><p>グレー、がっしりした体、長い腕</p></div>
+  </div>
+
+  <div class="card" data-choice="rabbit">
+    <div class="card-image" style="background:#fdf3f7;padding:8px"><svg viewBox="-40 -92 80 98" width="100%" height="140">
+      <use href="#shadow"/>
+      <circle cx="-11" cy="-20" r="5" fill="#fff"/>
+      <rect x="-8" y="-14" width="7" height="13" rx="3.5" fill="#f3e9ef" transform="rotate(20 -4 -14)"/>
+      <rect x="1" y="-14" width="7" height="13" rx="3.5" fill="#f3e9ef" transform="rotate(-20 4 -14)"/>
+      <ellipse cx="0" cy="-23" rx="11" ry="11" fill="#fffafc"/>
+      <ellipse cx="-5" cy="-74" rx="4.5" ry="14" fill="#fffafc" transform="rotate(-10 -5 -74)"/>
+      <ellipse cx="-5" cy="-74" rx="2" ry="10" fill="#ffc4d4" transform="rotate(-10 -5 -74)"/>
+      <ellipse cx="5" cy="-75" rx="4.5" ry="14" fill="#fffafc" transform="rotate(12 5 -75)"/>
+      <ellipse cx="5" cy="-75" rx="2" ry="10" fill="#ffc4d4" transform="rotate(12 5 -75)"/>
+      <circle cx="0" cy="-48" r="14" fill="#fffafc"/>
+      <circle cx="0" cy="-49" r="1.9" fill="#d06a8a"/><circle cx="8" cy="-49" r="1.9" fill="#d06a8a"/>
+      <path d="M11 -45 l2 2 l2 -2z" fill="#ff9fb8"/>
+      <path d="M10 -41 Q12 -39 13 -41 Q14 -39 16 -41" stroke="#b07a8a" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+      <ellipse cx="-5" cy="-42" rx="3" ry="1.8" fill="#ffb3c7"/>
+    </svg></div>
+    <div class="card-body"><h3>うさぎ</h3><p>白、ピンクの長い耳、まんまるしっぽ</p></div>
+  </div>
+
+  <div class="card" data-choice="horse">
+    <div class="card-image" style="background:#fdf3f7;padding:8px"><svg viewBox="-40 -92 80 98" width="100%" height="140">
+      <use href="#shadow"/>
+      <path d="M-11 -30 Q-24 -28 -22 -12" stroke="#9a6b4f" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <rect x="-7" y="-18" width="6" height="17" rx="3" fill="#d9a67f" transform="rotate(18 -4 -18)"/>
+      <rect x="1" y="-18" width="6" height="17" rx="3" fill="#d9a67f" transform="rotate(-18 4 -18)"/>
+      <rect x="-10" y="-3" width="6" height="3" rx="1" fill="#7a5a4a" transform="rotate(18 -4 -18)"/>
+      <rect x="4" y="-3" width="6" height="3" rx="1" fill="#7a5a4a" transform="rotate(-18 4 -18)"/>
+      <ellipse cx="0" cy="-27" rx="13" ry="12" fill="#e2b48f"/>
+      <ellipse cx="4" cy="-52" rx="11" ry="16" fill="#e2b48f" transform="rotate(25 4 -52)"/>
+      <ellipse cx="13" cy="-42" rx="8" ry="7" fill="#f2d2b6"/>
+      <circle cx="16" cy="-43" r="1.1" fill="#7a5a4a"/>
+      <path d="M-4 -68 L-1 -78 L4 -67Z" fill="#e2b48f"/>
+      <path d="M-6 -66 Q-14 -56 -10 -40 Q-6 -50 -2 -58Z" fill="#9a6b4f"/>
+      <path d="M-4 -68 Q2 -72 6 -66 Q0 -64 -4 -68Z" fill="#9a6b4f"/>
+      <circle cx="6" cy="-55" r="1.9" fill="#4a3530"/>
+      <path d="M11 -38 Q13 -36 16 -38" stroke="#4a3530" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+      <ellipse cx="2" cy="-47" rx="3" ry="1.8" fill="#ffb3c7"/>
+    </svg></div>
+    <div class="card-body"><h3>馬</h3><p>栗毛のポニー、たてがみとしっぽ、ひづめ</p></div>
+  </div>
+</div>
+
+<h3 style="margin-top:2rem">背景（季節）</h3>
+<div class="cards" style="grid-template-columns:repeat(2,1fr)">
+
+  <div class="card" data-choice="spring">
+    <div class="card-image" style="padding:0"><svg viewBox="0 0 320 170" width="100%">
+      <defs><linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3ef"/><stop offset="1" stop-color="#e3f3ff"/></linearGradient></defs>
+      <rect width="320" height="170" fill="url(#sp)"/>
+      <g fill="#fff" opacity=".9"><ellipse cx="230" cy="30" rx="24" ry="9"/><ellipse cx="246" cy="24" rx="14" ry="9"/></g>
+      <ellipse cx="160" cy="146" rx="200" ry="40" fill="#e4f4d4"/>
+      <rect x="54" y="80" width="8" height="58" rx="3" fill="#b9917e"/>
+      <g fill="#ffd1dc"><circle cx="45" cy="76" r="18"/><circle cx="70" cy="70" r="20"/><circle cx="58" cy="58" r="16"/><circle cx="82" cy="84" r="13"/></g>
+      <g fill="#ffb7c9"><circle cx="50" cy="66" r="3"/><circle cx="72" cy="78" r="3"/><circle cx="62" cy="54" r="2.5"/></g>
+      <rect y="138" width="320" height="32" fill="#cdeab0"/><rect y="138" width="320" height="4" fill="#b6dd94"/>
+      <g fill="#ffc0d0"><ellipse cx="120" cy="50" rx="3" ry="2" transform="rotate(30 120 50)"/><ellipse cx="180" cy="80" rx="3" ry="2" transform="rotate(-20 180 80)"/><ellipse cx="260" cy="60" rx="3" ry="2"/><ellipse cx="220" cy="105" rx="3" ry="2" transform="rotate(40 220 105)"/></g>
+      <use href="#poop" x="200" y="136"/>
+    </svg></div>
+    <div class="card-body"><h3>春（最初の状態）</h3><p>今の空の色に、桜の木と舞う花びら</p></div>
+  </div>
+
+  <div class="card" data-choice="summer">
+    <div class="card-image" style="padding:0"><svg viewBox="0 0 320 170" width="100%">
+      <defs><linearGradient id="su" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd8ff"/><stop offset="1" stop-color="#e6f7ff"/></linearGradient></defs>
+      <rect width="320" height="170" fill="url(#su)"/>
+      <circle cx="275" cy="32" r="16" fill="#ffe680"/><circle cx="275" cy="32" r="24" fill="#ffe680" opacity=".3"/>
+      <g fill="#fff"><ellipse cx="110" cy="90" rx="60" ry="22"/><ellipse cx="95" cy="66" rx="32" ry="26"/><ellipse cx="130" cy="58" rx="28" ry="26"/><ellipse cx="112" cy="42" rx="22" ry="20"/></g>
+      <ellipse cx="160" cy="148" rx="200" ry="36" fill="#c8ecae"/>
+      <rect y="138" width="320" height="32" fill="#a9dc86"/><rect y="138" width="320" height="4" fill="#8fd06c"/>
+      <g><rect x="38" y="104" width="4" height="36" fill="#7fbf6a"/><circle cx="40" cy="100" r="11" fill="#ffd95a"/><circle cx="40" cy="100" r="5" fill="#b88a5a"/>
+         <rect x="58" y="112" width="4" height="28" fill="#7fbf6a"/><circle cx="60" cy="108" r="9" fill="#ffd95a"/><circle cx="60" cy="108" r="4" fill="#b88a5a"/></g>
+      <use href="#poop" x="200" y="136"/>
+    </svg></div>
+    <div class="card-body"><h3>夏</h3><p>青空、入道雲、太陽、ひまわり</p></div>
+  </div>
+
+  <div class="card" data-choice="autumn">
+    <div class="card-image" style="padding:0"><svg viewBox="0 0 320 170" width="100%">
+      <defs><linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd6b8"/><stop offset="1" stop-color="#fff1e0"/></linearGradient></defs>
+      <rect width="320" height="170" fill="url(#au)"/>
+      <g fill="#fff" opacity=".8"><ellipse cx="240" cy="34" rx="24" ry="8"/><ellipse cx="254" cy="28" rx="13" ry="8"/></g>
+      <ellipse cx="160" cy="146" rx="200" ry="40" fill="#f3e2bf"/>
+      <rect x="52" y="86" width="7" height="52" rx="3" fill="#a98068"/><circle cx="56" cy="76" r="22" fill="#f6a97e"/><circle cx="44" cy="86" r="14" fill="#f39073"/>
+      <rect x="102" y="98" width="6" height="40" rx="3" fill="#a98068"/><circle cx="105" cy="92" r="16" fill="#f7c76a"/>
+      <rect y="138" width="320" height="32" fill="#e8cf98"/><rect y="138" width="320" height="4" fill="#dcbc7d"/>
+      <g fill="#f39073"><ellipse cx="150" cy="60" rx="4" ry="2.5" transform="rotate(30 150 60)"/><ellipse cx="250" cy="90" rx="4" ry="2.5" transform="rotate(-30 250 90)"/></g>
+      <g fill="#f7c76a"><ellipse cx="200" cy="50" rx="4" ry="2.5" transform="rotate(10 200 50)"/><ellipse cx="290" cy="110" rx="4" ry="2.5"/></g>
+      <use href="#poop" x="200" y="136"/>
+    </svg></div>
+    <div class="card-body"><h3>秋</h3><p>夕焼け色の空、紅葉の木、舞う落ち葉</p></div>
+  </div>
+
+  <div class="card" data-choice="winter">
+    <div class="card-image" style="padding:0"><svg viewBox="0 0 320 170" width="100%">
+      <defs><linearGradient id="wi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9e2f7"/><stop offset="1" stop-color="#eef6ff"/></linearGradient></defs>
+      <rect width="320" height="170" fill="url(#wi)"/>
+      <ellipse cx="160" cy="146" rx="200" ry="40" fill="#f2f7fc"/>
+      <g><circle cx="60" cy="122" r="16" fill="#fff"/><circle cx="60" cy="98" r="11" fill="#fff"/>
+         <circle cx="57" cy="96" r="1.5" fill="#4a3530"/><circle cx="64" cy="96" r="1.5" fill="#4a3530"/><path d="M60 100 l8 2 l-8 1z" fill="#f6a97e"/>
+         <path d="M49 106 Q60 112 71 106 L71 110 Q60 115 49 110Z" fill="#ff9fb8"/></g>
+      <rect y="138" width="320" height="32" fill="#fbfdff"/><rect y="138" width="320" height="4" fill="#dbe8f5"/>
+      <g fill="#fff"><circle cx="110" cy="40" r="2.5"/><circle cx="170" cy="70" r="2"/><circle cx="230" cy="30" r="2.5"/><circle cx="280" cy="80" r="2"/><circle cx="140" cy="100" r="2"/><circle cx="260" cy="115" r="2.5"/><circle cx="30" cy="50" r="2"/></g>
+      <use href="#poop" x="200" y="136"/>
+    </svg></div>
+    <div class="card-body"><h3>冬</h3><p>雪の地面、降る雪、マフラーの雪だるま</p></div>
+  </div>
+</div>
+
+</body></html>
