@@ -186,6 +186,7 @@ function resume() {
 $('btn-resume').addEventListener('click', resume);
 $('btn-retry').addEventListener('click', () => startGame(difficulty));
 for (const b of document.querySelectorAll('.to-select')) b.addEventListener('click', () => setScreen('select'));
+for (const b of document.querySelectorAll('.to-title')) b.addEventListener('click', () => setScreen('title'));
 
 // クリック後にボタンへフォーカスが残ると、Space がボタン操作になってしまうので外す
 document.addEventListener('click', (e) => {

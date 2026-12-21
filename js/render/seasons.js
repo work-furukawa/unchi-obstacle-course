@@ -61,8 +61,8 @@ function springBackdrop(ctx, scrollPx) {
 
 function summerBackdrop(ctx, scrollPx) {
   // 太陽（動かない）
-  circle(ctx, 840, 80, 62, 'rgba(255,230,128,0.3)');
-  circle(ctx, 840, 80, 44, '#ffe680');
+  circle(ctx, 690, 96, 62, 'rgba(255,230,128,0.3)'); // 右上のボタンと重ならない位置
+  circle(ctx, 690, 96, 44, '#ffe680');
   // 入道雲（ゆっくり）
   repeat(scrollPx, 0.08, 1400, (base) => {
     const x = base + 360;
