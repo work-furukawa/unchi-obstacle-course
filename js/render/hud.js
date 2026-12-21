@@ -18,13 +18,13 @@ export function drawHud(ctx, lives, meters) {
     heart(ctx, 36 + i * 36, 22, 1.3, i < lives ? '#ff8fab' : '#f3d6de');
   }
   ctx.font = `bold 30px ${FONT}`;
-  ctx.textAlign = 'right';
+  ctx.textAlign = 'center';
   ctx.textBaseline = 'top';
   ctx.lineJoin = 'round';
   ctx.lineWidth = 6;
   ctx.strokeStyle = '#ffffff';
   const text = `${meters} m`;
-  const x = CONFIG.width - 130; // 右上のボタン用に空ける
+  const x = CONFIG.width / 2; // 右上はボタン用に空ける
   ctx.strokeText(text, x, 22);
   ctx.fillStyle = '#7a5a4a';
   ctx.fillText(text, x, 22);

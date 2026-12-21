@@ -9,7 +9,50 @@
 <body>
   <div id="stage">
     <canvas id="game" width="960" height="540"></canvas>
+
+    <div id="hud-buttons" class="hud-buttons" hidden>
+      <button id="btn-sound" class="icon" aria-label="サウンド">🔇</button>
+      <button id="btn-pause" class="icon" aria-label="一時停止">⏸</button>
+    </div>
+
+    <section id="screen-title" class="screen">
+      <h1>うんち障害物競争</h1>
+      <p class="lead">ジャンプでうんちをよけて、どこまで走れるかな？</p>
+      <button id="btn-start" class="big">スタート</button>
+      <p class="hint">スペースキー・クリック・タップでジャンプ／空中でもう一回で二段ジャンプ</p>
+    </section>
+
+    <section id="screen-select" class="screen" hidden>
+      <h2>むずかしさをえらんでね</h2>
+      <div id="difficulty-list" class="difficulty-list"></div>
+    </section>
+
+    <section id="screen-countdown" class="screen clear" hidden>
+      <div id="countdown-num" class="countdown">3</div>
+    </section>
+
+    <section id="screen-paused" class="screen" hidden>
+      <h2>いちじていし</h2>
+      <button id="btn-resume" class="big">つづける</button>
+      <button class="to-select">難易度選択へ</button>
+    </section>
+
+    <section id="screen-gameover" class="screen" hidden>
+      <h2>ゲームオーバー</h2>
+      <div class="result"><span id="result-distance">0</span> m</div>
+      <div class="best">ベスト <span id="result-best">0</span> m <span id="result-new" class="new" hidden>NEW!</span></div>
+      <div class="row">
+        <button id="btn-retry" class="big">もう一度</button>
+        <button class="to-select">難易度選択へ</button>
+      </div>
+    </section>
   </div>
+
+  <div id="rotate" class="rotate">
+    <div class="rotate-icon">📱</div>
+    <p>横にしてね</p>
+  </div>
+
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
