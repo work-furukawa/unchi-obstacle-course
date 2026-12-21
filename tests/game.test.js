@@ -92,3 +92,15 @@ test('うんちは左へ流れ、画面左端より外に出たら消える', ()
   stepGame(g, DT, false);
   assert.ok(!g.obstacles.includes(o));
 });
+
+test('2つ並びの片方に当たるとライフが1減り、無敵中にもう片方へ重なっても減らない', () => {
+  const g = createGame('easy', createRng(1));
+  const pair = { type: 'pair', x: CONFIG.playerX, y: 0, w: 160, h: 36, unitW: 40, extraSpeed: 0, arrival: 0, high: false, slow: false, relSpeed: 300 };
+  g.obstacles.push(pair);
+  assert.ok(stepGame(g, DT, false).includes('hit'));
+  assert.equal(g.lives, 2);
+  // 右のうんちを人に重ねる（まだ無敵中）
+  pair.x = CONFIG.playerX - 120;
+  assert.equal(stepGame(g, DT, false).includes('hit'), false);
+  assert.equal(g.lives, 2);
+});

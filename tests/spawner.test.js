@@ -4,7 +4,7 @@ import { CONFIG, DIFFICULTIES } from '../js/config.js';
 import { airtimes } from '../js/game/player.js';
 import { createRng } from '../js/game/rng.js';
 import { effectiveTime, speedAt } from '../js/game/difficulty.js';
-import { createSpawner, stepSpawner, pickType, pickFlyingVariant, requiredGapSec, headPassSec } from '../js/game/spawner.js';
+import { createSpawner, stepSpawner, pickType, pickFlyingVariant, requiredGapSec, headPassSec, pairSpacingPx } from '../js/game/spawner.js';
 
 const DT = 1 / 120;
 
@@ -106,17 +106,21 @@ test('T=0〜19 では地面うんちしか出ない', () => {
   }
 });
 
-test('3種類すべてが出現する（後半）', () => {
+test('4種類すべてが出現する（後半）', () => {
   const rng = createRng(3);
   const seen = new Set();
   for (let i = 0; i < 2000; i++) seen.add(pickType(200, rng));
-  assert.deepEqual([...seen].sort(), ['flying', 'ground', 'wall']);
+  assert.deepEqual([...seen].sort(), ['flying', 'ground', 'pair', 'wall']);
 });
 
 test('生成されるうんちは種類ごとの寸法を持ち、画面右外から出る', () => {
   const list = simulate('hell', 1, 60);
   for (const { o } of list) {
-    assert.ok(['ground', 'flying', 'wall'].includes(o.type));
+    assert.ok(['ground', 'flying', 'wall', 'pair'].includes(o.type));
+    if (o.type === 'pair') {
+      assert.equal(o.unitW, 40);
+      assert.ok(Math.abs(o.w - (40 + pairSpacingPx(o.relSpeed))) < 1e-9);
+    }
     assert.ok(o.x >= 960);
     assert.ok(o.w > 0 && o.h > 0);
     assert.equal(typeof o.extraSpeed, 'number');
@@ -159,4 +163,65 @@ test('終盤（T=500〜600）でも壁と飛んでくるうんちが出続ける
   const total = counts.ground + counts.flying + counts.wall;
   assert.ok(counts.wall / total >= 0.1, JSON.stringify(counts));
   assert.ok(counts.flying / total >= 0.1, JSON.stringify(counts));
+});
+
+test('T<100 では2つ並びが出ない', () => {
+  const rng = createRng(11);
+  for (let i = 0; i < 2000; i++) assert.notEqual(pickType((i % 1000) / 10.01, rng), 'pair');
+});
+
+test('2つ並びの間隔は、スピードが上がると広がる（いつも同じ時間）', () => {
+  const s = CONFIG.hitboxShrink;
+  const hitW = (CONFIG.player.w + CONFIG.obstacles.pair.w) * s;
+  assert.ok(pairSpacingPx(480) < pairSpacingPx(800));
+  for (const v of [480, 600, 1020]) {
+    assert.ok(Math.abs((pairSpacingPx(v) + hitW) / v - CONFIG.obstacles.pair.windowSec) < 1e-9);
+    assert.ok(pairSpacingPx(v) > CONFIG.obstacles.pair.w, `v=${v} うんち同士が重ならない`);
+  }
+});
+
+test('2つ並びは普通のジャンプで越えられる（頂点を中心に合わせれば、重なっている間ずっと上にいる）', () => {
+  const { gravity: g, jumpVelocity: v1 } = CONFIG.physics;
+  const s = CONFIG.hitboxShrink;
+  const playerBottomOffset = (CONFIG.player.h * (1 - s)) / 2;
+  const poopTop = (CONFIG.obstacles.ground.h * (1 + s)) / 2;
+  const need = poopTop - playerBottomOffset; // 人の y がこれより上なら当たらない
+  // v1 t − g t²/2 = need の2つの解の差 = 上にいられる時間（頂点を中心に対称）
+  const above = (2 * Math.sqrt(v1 * v1 - 2 * g * need)) / g;
+  assert.ok(above > 0.6, `above=${above}`);
+  assert.ok(CONFIG.obstacles.pair.windowSec < above);
+  assert.ok(above - CONFIG.obstacles.pair.windowSec > 0.15, '余裕が少なすぎない');
+});
+
+test('T<150 では連続が起きない', () => {
+  for (let seed = 1; seed <= 5; seed++) {
+    const list = simulate('easy', seed, 149.9);
+    assert.equal(list.filter(({ o }) => o.burst).length, 0);
+  }
+});
+
+test('連続は、公平性ルールの最短間隔で並び、中身は地面か飛ぶうんちだけ、1回に後ろ1〜2個', () => {
+  const { margin } = CONFIG.fairness;
+  let bursts = 0;
+  for (let seed = 1; seed <= 10; seed++) {
+    const list = simulate('hell', seed, 300);
+    let chain = 0;
+    for (let i = 1; i < list.length; i++) {
+      const prev = list[i - 1].o;
+      const cur = list[i].o;
+      if (!cur.burst) {
+        if (chain) assert.ok(chain >= CONFIG.burst.minExtra && chain <= CONFIG.burst.maxExtra, `chain=${chain}`);
+        chain = 0;
+        continue;
+      }
+      chain++;
+      bursts++;
+      assert.ok(['ground', 'flying'].includes(cur.type) && ['ground', 'flying'].includes(prev.type), `${prev.type}->${cur.type}`);
+      const need = requiredGapSec(prev, cur) * margin;
+      const gap = cur.arrival - prev.arrival;
+      assert.ok(gap >= need, `seed=${seed} gap=${gap} need=${need}`);
+      assert.ok(gap <= need + 0.05, `seed=${seed} ${JSON.stringify(prev)} -> ${JSON.stringify(cur)} gap=${gap} need=${need}`);
+    }
+  }
+  assert.ok(bursts > 20, `bursts=${bursts}`);
 });

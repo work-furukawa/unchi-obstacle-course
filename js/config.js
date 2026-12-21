@@ -36,17 +36,23 @@ export const CONFIG = {
     // y: 低い（跳んで越える）、highY: 高い（立ったままくぐる）。extraSpeed: 速い、slowExtraSpeed: 遅い
     flying: { w: 40, h: 36, y: 34, highY: 80, extraSpeed: 220, slowExtraSpeed: 40 },
     wall: { w: 44, h: 180, y: 0 }, // 3段重ね
+    // 2つ並び。w/h は1個ぶん。windowSec: 人の当たり判定がどちらかと横に重なっている時間（普通のジャンプで上にいられるのは約0.62秒）
+    pair: { w: 40, h: 36, y: 0, windowSec: 0.38 },
   },
 
   // 飛んでくるうんちの高さと速さの選び方。高いうんちは実効時間 highFromT から出る
   flyingVariants: { highFromT: 40, highChance: 0.4, slowChance: 0.5 },
 
+  // 連続: 実効時間 fromT から、地面か飛ぶうんちの後に chance の確率で、後ろに minExtra〜maxExtra 個が最短間隔で続く
+  burst: { fromT: 150, chance: 0.25, minExtra: 1, maxExtra: 2 },
+
   // 実効時間 T が fromT 以上のときに使う出現比率（後勝ち）
   typeWeights: [
-    { fromT: 0, ground: 1.0, flying: 0.0, wall: 0.0 },
-    { fromT: 20, ground: 0.7, flying: 0.3, wall: 0.0 },
-    { fromT: 40, ground: 0.55, flying: 0.25, wall: 0.2 },
-    { fromT: 180, ground: 0.45, flying: 0.3, wall: 0.25 },
+    { fromT: 0, ground: 1.0, flying: 0.0, wall: 0.0, pair: 0.0 },
+    { fromT: 20, ground: 0.7, flying: 0.3, wall: 0.0, pair: 0.0 },
+    { fromT: 40, ground: 0.55, flying: 0.25, wall: 0.2, pair: 0.0 },
+    { fromT: 100, ground: 0.45, flying: 0.25, wall: 0.2, pair: 0.1 },
+    { fromT: 180, ground: 0.35, flying: 0.3, wall: 0.2, pair: 0.15 },
   ],
 
   // 公平性ルール（避けられない配置を作らない）

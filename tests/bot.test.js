@@ -29,6 +29,18 @@ function botJump(game) {
   return next.type === 'wall' && p.jumps === 1 && p.vy <= 0 && tCenter <= v2 / g + 0.05;
 }
 
+// ボットが越えた（くぐった）うんちの種類を数える。テストが新しいうんちに本当に出会ったかを確かめるため
+const passed = { high: {}, pair: {}, burst: {} };
+const counted = new WeakSet();
+function countPassed(game) {
+  for (const o of game.obstacles) {
+    if (counted.has(o) || o.x + o.w >= CONFIG.playerX) continue;
+    counted.add(o);
+    for (const k of ['high', 'burst']) if (o[k]) passed[k][game.difficulty] = (passed[k][game.difficulty] ?? 0) + 1;
+    if (o.type === 'pair') passed.pair[game.difficulty] = (passed.pair[game.difficulty] ?? 0) + 1;
+  }
+}
+
 test('公平性（通しプレイ）: ボットは全難易度で 300 秒間ノーミスで走れる', () => {
   for (const d of DIFFICULTIES) {
     for (let seed = 1; seed <= 5; seed++) {
@@ -36,8 +48,15 @@ test('公平性（通しプレイ）: ボットは全難易度で 300 秒間ノ�
       let hits = 0;
       for (let i = 0; i < 300 / DT; i++) {
         if (stepGame(game, DT, botJump(game)).includes('hit')) hits++;
+        countPassed(game);
       }
       assert.equal(hits, 0, `${d} seed=${seed} hits=${hits}`);
     }
   }
+});
+
+test('ボットは2つ並び・高いうんち・連続に実際に出会っている（テストが新しいうんちを確かめている）', () => {
+  for (const d of ['hard', 'super', 'hell']) assert.ok((passed.pair[d] ?? 0) > 0, `pair ${d} ${JSON.stringify(passed.pair)}`);
+  for (const d of ['normal', 'hard', 'super', 'hell']) assert.ok((passed.high[d] ?? 0) > 0, `high ${d} ${JSON.stringify(passed.high)}`);
+  for (const d of ['super', 'hell']) assert.ok((passed.burst[d] ?? 0) > 0, `burst ${d} ${JSON.stringify(passed.burst)}`);
 });
