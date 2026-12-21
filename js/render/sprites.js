@@ -48,11 +48,14 @@ export function drawPoop(ctx, o, t) {
     return;
   }
   if (o.type === 'flying') {
-    // 後ろに流れる線
-    ctx.strokeStyle = '#e8c9b5';
+    // 後ろに流れる線（遅いうんちは短く・薄く・少なく）
+    ctx.strokeStyle = o.slow ? '#f1dfd3' : '#e8c9b5';
     ctx.lineWidth = 3;
     ctx.lineCap = 'round';
-    for (const [dy, len] of [[-o.h * 0.75, 18], [-o.h * 0.4, 26], [-o.h * 0.1, 14]]) {
+    const lines = o.slow
+      ? [[-o.h * 0.6, 10], [-o.h * 0.25, 14]]
+      : [[-o.h * 0.75, 18], [-o.h * 0.4, 26], [-o.h * 0.1, 14]];
+    for (const [dy, len] of lines) {
       ctx.beginPath();
       ctx.moveTo(o.x + o.w + 6, bottom + dy);
       ctx.lineTo(o.x + o.w + 6 + len, bottom + dy);
