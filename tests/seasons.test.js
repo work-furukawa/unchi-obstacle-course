@@ -67,3 +67,18 @@ test('夏のひまわりの花は、高く飛んでくるうんちより上に�
     assert.ok(headBottom <= flyingTop - 20, `h=${h} r=${r} headBottom=${headBottom} flyingTop=${flyingTop}`);
   }
 });
+
+test('春の桜と秋の紅葉の葉は、高く飛んでくるうんちより上にある（重なって見分けにくくならない）', async () => {
+  const { BACKDROP_TREES } = await import('../js/render/seasons.js');
+  const { flying } = CONFIG.obstacles;
+  const highTop = CONFIG.groundY - (flying.highY + flying.h);
+  for (const season of ['spring', 'autumn']) {
+    assert.ok(BACKDROP_TREES[season].length > 0, season);
+    for (const { trunkH, crowns } of BACKDROP_TREES[season]) {
+      for (const [, dy, r] of crowns) {
+        const crownBottom = CONFIG.groundY - trunkH + dy + r;
+        assert.ok(crownBottom <= highTop - 20, `${season} trunkH=${trunkH} dy=${dy} r=${r} bottom=${crownBottom} highTop=${highTop}`);
+      }
+    }
+  }
+});
