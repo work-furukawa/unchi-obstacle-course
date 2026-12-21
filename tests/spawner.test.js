@@ -32,10 +32,16 @@ test('公平性: 全難易度・600秒で、連続するうんちの到達間隔
         const prev = list[i - 1].o;
         const cur = list[i].o;
         const gap = cur.arrival - prev.arrival;
-        assert.ok(gap >= requiredGapSec(prev.type), `${d} seed=${seed} #${i} ${prev.type}->${cur.type} gap=${gap}`);
+        assert.ok(gap >= requiredGapSec(prev.type, cur.type), `${d} seed=${seed} #${i} ${prev.type}->${cur.type} gap=${gap}`);
       }
     }
   }
+});
+
+test('壁の前後は、普通のうんち同士より広い間隔が必要', () => {
+  assert.ok(requiredGapSec('ground', 'wall') > requiredGapSec('ground', 'ground'));
+  assert.ok(requiredGapSec('wall', 'ground') > requiredGapSec('ground', 'ground'));
+  assert.ok(requiredGapSec('wall', 'wall') > requiredGapSec('ground', 'wall'));
 });
 
 test('T=0〜19 では地面うんちしか出ない', () => {

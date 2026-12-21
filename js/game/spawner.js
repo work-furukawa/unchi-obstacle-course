@@ -22,10 +22,22 @@ export function pickType(T, rng) {
   return 'ground';
 }
 
-// 前のうんちを越えてから次に備えるまでに必要な時間（秒）
-export function requiredGapSec(type) {
+// うんちの中心が人に届く時刻を基準にした、跳び始め〜着地のタイミング（秒）
+// lead: 中心が届く何秒前に跳び始めるか（頂点が中心に来るように跳ぶ）
+// after: 中心が届いてから着地するまでの秒数
+function timing(type) {
+  const { gravity: g, jumpVelocity: v1, doubleJumpVelocity: v2 } = CONFIG.physics;
   const a = airtimes();
-  return (type === 'wall' ? a.double : a.single) + CONFIG.fairness.reactionSec;
+  if (type === 'wall') {
+    const lead = v1 / g + v2 / g;
+    return { lead, after: a.double - lead };
+  }
+  return { lead: v1 / g, after: a.single - v1 / g };
+}
+
+// 前のうんち（prevType）の後に次のうんち（nextType）を置くとき、到達時刻の差として必要な最小秒数
+export function requiredGapSec(prevType, nextType) {
+  return timing(prevType).after + timing(nextType).lead + CONFIG.fairness.reactionSec;
 }
 
 // 時間を進め、新しく出たうんちを返す（出なければ null）
@@ -40,7 +52,7 @@ export function stepSpawner(s, T, speed, dt) {
   const arrival = s.t + (x - CONFIG.playerX) / (speed + extraSpeed);
 
   // 間に合わない配置は出さず、次のステップで再判定する
-  if (s.lastType && arrival < s.lastArrival + requiredGapSec(s.lastType) * CONFIG.fairness.margin) {
+  if (s.lastType && arrival < s.lastArrival + requiredGapSec(s.lastType, type) * CONFIG.fairness.margin) {
     return null;
   }
 
