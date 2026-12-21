@@ -102,3 +102,20 @@ button.big { font-size: 3.2cqw; }
 @media (orientation: portrait) and (pointer: coarse) {
   .rotate { display: flex; }
 }
+
+/* ---- 設定画面 ---- */
+.screen.settings { gap: 1.4cqh; }
+.settings-group { display: flex; flex-direction: column; align-items: center; gap: 0.8cqh; }
+.settings-group h3 { margin: 0; font-size: 2.2cqw; color: #a8735a; }
+.choice-list { display: flex; gap: 1cqw; justify-content: center; }
+.choice-list button.choice {
+  display: flex; flex-direction: column; align-items: center; gap: 0.3em;
+  padding: 0.5cqw; font-size: 1.7cqw; color: #7a5a4a;
+  background: rgba(255, 255, 255, 0.85);
+  border: 0.35cqw solid transparent; border-radius: 1.4cqw;
+  box-shadow: 0 0.3cqw 0 #f0c9d5;
+}
+.choice-list button.choice[aria-pressed="true"] { border-color: #ff8fab; background: #fff0f5; }
+.choice-list canvas { display: block; border-radius: 1cqw; }
+.choice-list.characters canvas { width: 8.6cqw; aspect-ratio: 4 / 5; background: #fdf3f7; }
+.choice-list.seasons canvas { width: 17cqw; aspect-ratio: 16 / 9; }
