@@ -56,3 +56,14 @@ test('舞う飾りは時間がたってもうんちの来る高さに降りて�
     }
   }
 });
+
+test('夏のひまわりの花は、飛んでくるうんちより高い位置に咲く（重なって見分けにくくならない）', async () => {
+  const { SUNFLOWERS } = await import('../js/render/seasons.js');
+  const { flying } = CONFIG.obstacles;
+  const flyingTop = CONFIG.groundY - (flying.y + flying.h); // 飛んでくるうんちの上端（画面の y）
+  assert.ok(SUNFLOWERS.length > 0);
+  for (const { h, r } of SUNFLOWERS) {
+    const headBottom = CONFIG.groundY - h + r;
+    assert.ok(headBottom <= flyingTop - 20, `h=${h} r=${r} headBottom=${headBottom} flyingTop=${flyingTop}`);
+  }
+});

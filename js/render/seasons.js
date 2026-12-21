@@ -72,10 +72,19 @@ function summerBackdrop(ctx, scrollPx) {
   });
 }
 
+// ひまわりの並び（dx: タイル内の位置、h: 花の中心の高さ、r: 花の半径）。
+// 花は飛んでくるうんちより上に咲かせる（茶色い中心がうんちと重なって見分けにくくならないように）
+export const SUNFLOWERS = Object.freeze([
+  { dx: 80, h: 150, r: 30 },
+  { dx: 140, h: 124, r: 24 },
+  { dx: 360, h: 138, r: 27 },
+]);
+
 function summerFront(ctx, scrollPx) {
   // ひまわり（地面の手前の遠景）
   repeat(scrollPx, 0.5, 520, (base) => {
-    for (const [x, h, r] of [[base + 80, 100, 30], [base + 140, 76, 24], [base + 360, 90, 27]]) {
+    for (const { dx, h, r } of SUNFLOWERS) {
+      const x = base + dx;
       rect(ctx, x - 5, GY - h, 10, h + 4, 4, '#7fbf6a');
       ellipse(ctx, x + 14, GY - h * 0.45, 12, 6, '#8fcf7a', -0.5);
       circle(ctx, x, GY - h, r, '#ffd95a');
