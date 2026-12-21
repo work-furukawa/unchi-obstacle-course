@@ -55,7 +55,8 @@ test('公平性（通しプレイ）: ボットは全難易度で 300 秒間ノ�
   }
 });
 
-test('ボットは2つ並びと高いうんちに実際に出会っている（テストが新しいうんちを確かめている）', () => {
+test('ボットは2つ並び・高いうんち・連続に実際に出会っている（テストが新しいうんちを確かめている）', () => {
   for (const d of ['hard', 'super', 'hell']) assert.ok((passed.pair[d] ?? 0) > 0, `pair ${d} ${JSON.stringify(passed.pair)}`);
   for (const d of ['normal', 'hard', 'super', 'hell']) assert.ok((passed.high[d] ?? 0) > 0, `high ${d} ${JSON.stringify(passed.high)}`);
+  for (const d of ['super', 'hell']) assert.ok((passed.burst[d] ?? 0) > 0, `burst ${d} ${JSON.stringify(passed.burst)}`);
 });

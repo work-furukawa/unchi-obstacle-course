@@ -192,3 +192,36 @@ test('2つ並びは普通のジャンプで越えられる（頂点を中心に�
   assert.ok(CONFIG.obstacles.pair.windowSec < above);
   assert.ok(above - CONFIG.obstacles.pair.windowSec > 0.15, '余裕が少なすぎない');
 });
+
+test('T<150 では連続が起きない', () => {
+  for (let seed = 1; seed <= 5; seed++) {
+    const list = simulate('easy', seed, 149.9);
+    assert.equal(list.filter(({ o }) => o.burst).length, 0);
+  }
+});
+
+test('連続は、公平性ルールの最短間隔で並び、中身は地面か飛ぶうんちだけ、1回に後ろ1〜2個', () => {
+  const { margin } = CONFIG.fairness;
+  let bursts = 0;
+  for (let seed = 1; seed <= 10; seed++) {
+    const list = simulate('hell', seed, 300);
+    let chain = 0;
+    for (let i = 1; i < list.length; i++) {
+      const prev = list[i - 1].o;
+      const cur = list[i].o;
+      if (!cur.burst) {
+        if (chain) assert.ok(chain >= CONFIG.burst.minExtra && chain <= CONFIG.burst.maxExtra, `chain=${chain}`);
+        chain = 0;
+        continue;
+      }
+      chain++;
+      bursts++;
+      assert.ok(['ground', 'flying'].includes(cur.type) && ['ground', 'flying'].includes(prev.type), `${prev.type}->${cur.type}`);
+      const need = requiredGapSec(prev, cur) * margin;
+      const gap = cur.arrival - prev.arrival;
+      assert.ok(gap >= need, `seed=${seed} gap=${gap} need=${need}`);
+      assert.ok(gap <= need + 0.05, `seed=${seed} ${JSON.stringify(prev)} -> ${JSON.stringify(cur)} gap=${gap} need=${need}`);
+    }
+  }
+  assert.ok(bursts > 20, `bursts=${bursts}`);
+});

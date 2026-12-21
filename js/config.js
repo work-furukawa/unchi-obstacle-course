@@ -43,6 +43,9 @@ export const CONFIG = {
   // 飛んでくるうんちの高さと速さの選び方。高いうんちは実効時間 highFromT から出る
   flyingVariants: { highFromT: 40, highChance: 0.4, slowChance: 0.5 },
 
+  // 連続: 実効時間 fromT から、地面か飛ぶうんちの後に chance の確率で、後ろに minExtra〜maxExtra 個が最短間隔で続く
+  burst: { fromT: 150, chance: 0.25, minExtra: 1, maxExtra: 2 },
+
   // 実効時間 T が fromT 以上のときに使う出現比率（後勝ち）
   typeWeights: [
     { fromT: 0, ground: 1.0, flying: 0.0, wall: 0.0, pair: 0.0 },
