@@ -19,3 +19,10 @@ test('タイトルの左側にロゴを表示する（ロゴの画像ファイ�
   assert.match(svg, /^<svg /);
   assert.doesNotMatch(svg, /<script|on\w+=/i);
 });
+
+test('ロゴの線はタイトルと同じ色', () => {
+  const titleColor = css.match(/\.screen h1 \{[^}]*color: (#[0-9a-f]{6})/i)?.[1];
+  assert.ok(titleColor, 'タイトルの色が見つからない');
+  const svg = readFileSync(new URL('../img/logo.svg', import.meta.url), 'utf8');
+  assert.match(svg, new RegExp(`<rect [^>]*fill="${titleColor}" mask="url\\(#m\\)"`, 'i'));
+});
