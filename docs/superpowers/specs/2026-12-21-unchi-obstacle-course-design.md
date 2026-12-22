@@ -34,7 +34,7 @@
 
 - GitHub Pages の静的ホスティングで動くこと（ビルド工程なし）
 - 外部ライブラリ・CDN を使わない
-- 画像・音声ファイルを使わない
+- 画像・音声ファイルを使わない（例外: タイトル画面のロゴ `img/logo.svg` は、のちにユーザーの指定で追加）
 - モダンブラウザ（Chrome / Safari / Edge / Firefox の最新版、iOS Safari / Android Chrome）対象
 
 ## 4. 検討した作り方（Approaches）
