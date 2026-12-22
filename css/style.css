@@ -62,20 +62,13 @@ button.big { font-size: 3.2cqw; }
 }
 .screen.clear { background: transparent; pointer-events: none; }
 .screen h1 { margin: 0; font-size: 6.4cqw; color: #a8735a; text-shadow: 0 0.06em 0 #fff; }
+/* タイトルの左にロゴを並べる */
+.title-row { display: flex; align-items: center; justify-content: center; gap: 1.6cqw; }
+.title-row .logo { height: 10cqw; width: auto; filter: drop-shadow(0 0.4cqw 0 #fff); } /* タイトル文字と同じ白い影 */
 .screen h2 { margin: 0; font-size: 4.4cqw; color: #a8735a; }
 .screen p { margin: 0; }
 .lead { font-size: 2.4cqw; }
 .hint { font-size: 1.7cqw; opacity: 0.8; }
-/* タイトル画面の下に小さく表示する（ボタンなどの並びには影響させない） */
-.copyright {
-  position: absolute;
-  bottom: 2.2cqh;
-  left: 0;
-  right: 0;
-  font-size: max(1.4cqw, 10px);
-  opacity: 0.7;
-  pointer-events: none;
-}
 .row { display: flex; gap: 2cqw; align-items: center; }
 
 .difficulty-list { display: flex; gap: 1.6cqw; flex-wrap: wrap; justify-content: center; max-width: 90%; }
