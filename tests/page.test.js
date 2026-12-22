@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
 
-test('タイトル画面の下にコピーライトを表示する', () => {
-  const title = html.match(/<section id="screen-title"[\s\S]*?<\/section>/)?.[0] ?? '';
-  assert.match(title, /<footer class="copyright">© 2026 work-furukawa<\/footer>/);
+test('コピーライトは表示しない（タイトル画面にもページにもない）', () => {
+  assert.doesNotMatch(html, /©|copyright/i);
+  assert.doesNotMatch(css, /\.copyright/);
 });
