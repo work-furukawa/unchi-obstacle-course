@@ -26,3 +26,13 @@ test('ロゴの線はタイトルと同じ色', () => {
   const svg = readFileSync(new URL('../img/logo.svg', import.meta.url), 'utf8');
   assert.match(svg, new RegExp(`<rect [^>]*fill="${titleColor}" mask="url\\(#m\\)"`, 'i'));
 });
+
+test('README に PC とスマホのアイコンを表示する（アイコンのファイルがある）', () => {
+  const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+  assert.match(readme, /\| <img src="img\/icon-pc\.svg" width="72" alt=""> \| <img src="img\/icon-phone\.svg" width="72" alt=""> \|\n\|:---:\|:---:\|\n\| PC \| スマホ（横向き） \|/);
+  for (const f of ['icon-pc.svg', 'icon-phone.svg']) {
+    const svg = readFileSync(new URL(`../img/${f}`, import.meta.url), 'utf8');
+    assert.match(svg, /^<svg /);
+    assert.doesNotMatch(svg, /<script|on\w+=/i);
+  }
+});
